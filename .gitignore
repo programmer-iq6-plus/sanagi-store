@@ -1,0 +1,6 @@
+# Kunci rahasia TIDAK PERNAH masuk repo (disimpan offline di ~/.sanagi/).
+*.rahasia
+# Sampah Python / OS.
+__pycache__/
+*.pyc
+.DS_Store

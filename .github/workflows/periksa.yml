@@ -1,0 +1,36 @@
+# CI: pemeriksaan dasar untuk setiap Pull Request yang menyentuh kiriman/.
+# Menjalankan alat/periksa_kiriman.py pada folder kiriman yang berubah.
+# Pemeriksaan PENUH (menjalankan game di simulator) dilakukan pengurus toko.
+name: Periksa kiriman game
+
+on:
+  pull_request:
+    paths:
+      - "kiriman/**"
+
+jobs:
+  periksa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode (dengan riwayat untuk membandingkan)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cari folder kiriman yang berubah
+        id: ubah
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          # Folder tingkat-1 di kiriman/ yang tersentuh PR ini.
+          folders=$(git diff --name-only "$base"...HEAD -- 'kiriman/*' \
+            | cut -d/ -f1,2 | sort -u | tr '\n' ' ')
+          echo "folders=$folders" >> "$GITHUB_OUTPUT"
+          echo "Folder kiriman yang diperiksa: $folders"
+
+      - name: Pemeriksaan dasar
+        run: |
+          if [ -z "${{ steps.ubah.outputs.folders }}" ]; then
+            echo "Tidak ada folder kiriman yang berubah."
+            exit 0
+          fi
+          python3 alat/periksa_kiriman.py ${{ steps.ubah.outputs.folders }}
