@@ -9,8 +9,8 @@ toko.
 
 | Keperluan | Ranah tanda tangan | Kunci umum (Ed25519, 64 heksa) |
 | --- | --- | --- |
-| Tanda tangan **katalog** (`catalog/katalog.json`) | `sanagi-katalog-1` | `65d6f92f44ad44ac4c9db24eb632d7de22fcbd32b8352228b1ccc01896ac9564` |
-| Tanda tangan **daftar cabut** (`catalog/cabut.json`) | `sanagi-cabut-1` | `65d6f92f44ad44ac4c9db24eb632d7de22fcbd32b8352228b1ccc01896ac9564` |
+| Tanda tangan **katalog** (`catalog/katalog.lua`) | `sanagi-katalog-1` | `65d6f92f44ad44ac4c9db24eb632d7de22fcbd32b8352228b1ccc01896ac9564` |
+| Tanda tangan **daftar cabut** (`catalog/cabut.lua`) | `sanagi-cabut-1` | `65d6f92f44ad44ac4c9db24eb632d7de22fcbd32b8352228b1ccc01896ac9564` |
 
 > Keduanya memakai **satu kunci toko** yang sama untuk saat ini (`65d6f92f…`),
 > dibedakan oleh *ranah* supaya tanda tangan katalog tidak bisa dipakai ulang

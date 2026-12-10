@@ -26,9 +26,9 @@ Kalau ada buku yang ternyata bermasalah, namanya dimasukkan ke **daftar tarik**
 4. **Jika lolos**, pengurus toko: membungkus game jadi paket `.sanagi`,
    **menyegelnya** dengan kunci penerbit, menaruhnya di `paket/`, lalu
    **membangun ulang katalog dan menandatanganinya**.
-5. **SanagiOS mengunduh** `catalog/katalog.json` (+ tanda tangannya),
+5. **SanagiOS mengunduh** `catalog/katalog.lua` (+ tanda tangannya),
    memeriksa tanda tangan katalog **dan** segel tiap paket, lalu menampilkan
-   game yang sah di Game Store. Game di [`catalog/cabut.json`](catalog/cabut.json)
+   game yang sah di Game Store. Game di [`catalog/cabut.lua`](catalog/cabut.lua)
    diabaikan/ditolak.
 
 ## Dua tanda tangan (dua "cap")
@@ -38,8 +38,8 @@ Keamanannya bertingkat — semua memakai **Ed25519** (sama dengan SanagiOS):
 | Cap | Siapa yang pegang kuncinya | Melindungi apa |
 | --- | --- | --- |
 | **Segel paket** (`paket.segel` di dalam `.sanagi`) | penerbit SanagiOS (kunci utama/cadangan) | isi game tidak diubah & berasal dari penerbit tepercaya |
-| **Tanda tangan katalog** (`catalog/katalog.json.segel`) | kunci TOKO (repo ini) | daftar game tidak dipalsukan |
-| **Tanda tangan daftar cabut** (`catalog/cabut.json.segel`) | kunci TOKO | daftar tarik tidak dipalsukan |
+| **Tanda tangan katalog** (`catalog/katalog.lua.segel`) | kunci TOKO (repo ini) | daftar game tidak dipalsukan |
+| **Tanda tangan daftar cabut** (`catalog/cabut.lua.segel`) | kunci TOKO | daftar tarik tidak dipalsukan |
 
 **Kunci rahasia TIDAK PERNAH ada di repo ini.** Hanya kunci **umum** yang
 boleh dilihat/ditanam di SanagiOS. Kunci umum toko saat ini tercatat di
@@ -51,8 +51,8 @@ boleh dilihat/ditanam di SanagiOS. Kunci umum toko saat ini tercatat di
 kiriman/        folder game kiriman kreator (sumber, sebelum dibungkus)
 paket/          paket .sanagi yang sudah disetujui + disegel (+ <id>.json kreator)
 catalog/
-  katalog.json        daftar game (dibangun otomatis) + .segel
-  cabut.json          daftar game yang dicabut + .segel
+  katalog.lua        daftar game (dibangun otomatis) + .segel
+  cabut.lua          daftar game yang dicabut + .segel
 kreator.json    daftar kreator beta tertutup (login GitHub yang boleh kirim)
 alat/
   bungkus.py          bungkus folder game -> paket .sanagi
@@ -82,8 +82,8 @@ python3 alat/bungkus.py kiriman/nama_game paket/nama_game.sanagi
 # membangun ulang + menandatangani katalog
 python3 alat/bangun_katalog.py --tanda
 
-# mencabut sebuah game: tambahkan entri ke catalog/cabut.json lalu
-python3 alat/tandatangani.py tanda catalog/cabut.json --ranah sanagi-cabut-1
+# mencabut sebuah game: tambahkan entri ke catalog/cabut.lua lalu
+python3 alat/tandatangani.py tanda catalog/cabut.lua --ranah sanagi-cabut-1
 ```
 
 ## Lisensi

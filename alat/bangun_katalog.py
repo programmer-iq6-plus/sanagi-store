@@ -3,8 +3,9 @@
 # bangun_katalog.py — Bangun (dan tandatangani) katalog toko
 # =====================================================================
 # Membaca semua paket game bersegel di paket/*.sanagi, mengambil datanya,
-# lalu menulis catalog/katalog.json. SanagiOS kelak mengunduh katalog ini,
-# memeriksa tanda tangannya, lalu menampilkan daftar game di Game Store.
+# lalu menulis catalog/katalog.lua (tabel Lua, sama gaya dengan info.lua/
+# paket.lua supaya SanagiOS memakainya langsung). SanagiOS mengunduh katalog
+# ini, memeriksa tanda tangannya, lalu menampilkan daftar game di Game Store.
 #
 # Analogi: katalog = buku daftar menu toko. Supaya tidak ada yang memalsukan
 # menu, bukunya diberi cap (tanda tangan). Tiap paket game juga sudah punya
@@ -27,8 +28,36 @@ import zipfile
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR_PAKET = os.path.join(AKAR, "paket")
-KATALOG = os.path.join(AKAR, "catalog", "katalog.json")
+KATALOG = os.path.join(AKAR, "catalog", "katalog.lua")
 RANAH_KATALOG = "sanagi-katalog-1"
+
+
+def _lua_str(s):
+    """Tulis string sebagai string Lua aman (escape \\ dan ")."""
+    return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') \
+        .replace("\n", "\\n").replace("\r", "") + '"'
+
+
+def _lua_nilai(v):
+    return str(v) if isinstance(v, int) else _lua_str(v)
+
+
+def tulis_katalog_lua(katalog, path):
+    """Tulis katalog sebagai tabel Lua (return { ... })."""
+    baris = ["-- katalog.lua: daftar game toko SanagiOS (dibuat bangun_katalog.py).",
+             "-- Jangan diubah manual: ikut ditandatangani (catalog/katalog.lua.segel).",
+             "return {",
+             f"  format = {katalog['format']},",
+             f"  dibuat = {_lua_str(katalog['dibuat'])},",
+             "  game = {"]
+    for g in katalog["game"]:
+        baris.append("    {")
+        for k, v in g.items():
+            baris.append(f"      {k} = {_lua_nilai(v)},")
+        baris.append("    },")
+    baris += ["  },", "}", ""]
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(baris))
 
 sys.path.insert(0, os.path.join(AKAR, "alat"))
 import sanagi_kripto as sk                              # noqa: E402
@@ -91,10 +120,8 @@ def main():
         "game": game,
     }
     os.makedirs(os.path.dirname(KATALOG), exist_ok=True)
-    with open(KATALOG, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(katalog, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print(f"Katalog dibangun: {len(game)} game -> catalog/katalog.json")
+    tulis_katalog_lua(katalog, KATALOG)
+    print(f"Katalog dibangun: {len(game)} game -> catalog/katalog.lua")
 
     if "--tanda" in sys.argv:
         if not sk.uji_rfc():
@@ -102,7 +129,7 @@ def main():
         from tandatangani import lokasi_kunci
         benih = sk.baca_kunci(lokasi_kunci(sys.argv))
         umum = sk.tandatangani_berkas(KATALOG, benih, RANAH_KATALOG)
-        print(f"Katalog ditandatangani: catalog/katalog.json.segel (kunci {umum[:16]}...)")
+        print(f"Katalog ditandatangani: catalog/katalog.lua.segel (kunci {umum[:16]}...)")
     else:
         print("Belum ditandatangani. Jalankan dengan --tanda sebelum rilis.")
 

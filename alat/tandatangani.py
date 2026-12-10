@@ -8,8 +8,8 @@
 # Cara pakai:
 #   python3 alat/tandatangani.py buat-kunci                 # sekali saja
 #   python3 alat/tandatangani.py kunci-umum                 # tampilkan kunci umum
-#   python3 alat/tandatangani.py tanda catalog/cabut.json --ranah sanagi-cabut-1
-#   python3 alat/tandatangani.py periksa catalog/cabut.json --ranah sanagi-cabut-1
+#   python3 alat/tandatangani.py tanda catalog/cabut.lua --ranah sanagi-cabut-1
+#   python3 alat/tandatangani.py periksa catalog/cabut.lua --ranah sanagi-cabut-1
 #
 # Lokasi kunci rahasia: --kunci <file>, env SANAGI_STORE_KUNCI, atau
 # ~/.sanagi/sanagi_store.rahasia.

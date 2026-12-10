@@ -1,6 +1,0 @@
-{
-  "format": 1,
-  "dibuat": "2026-12-11",
-  "catatan": "Daftar game yang DICABUT (revocation). SanagiOS akan menolak memasang / menyembunyikan game yang id+versinya ada di sini, walau segelnya sah. Dipakai bila sebuah game ternyata bermasalah setelah terlanjur dirilis.",
-  "dicabut": []
-}
