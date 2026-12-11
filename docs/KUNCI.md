@@ -5,6 +5,20 @@ Kunci **umum** (public) boleh dilihat siapa saja — dengannya orang bisa
 Kunci **rahasia** TIDAK PERNAH ada di repo ini; disimpan offline oleh pengurus
 toko.
 
+> ## ⚠️ CATATAN: tanda tangan masih MANUAL/OFFLINE
+>
+> Keputusan pemilik proyek **2026-12-11**: untuk sekarang penandatanganan katalog
+> & daftar cabut dilakukan **manual di komputer pemilik proyek** (kunci rahasia
+> tetap offline, tidak di cloud). Jadi **setiap kali katalog/daftar cabut berubah,
+> jalankan `alat/bangun_katalog.py` / `alat/tandatangani.py` sendiri lalu commit
+> berkas `.segel`-nya** — CI **belum** menandatangani otomatis.
+>
+> **Rencana ke depan (belum dikerjakan):** CI menandatangani & menerbitkan katalog
+> **otomatis** saat Pull Request di-merge, memakai kunci khusus-CI yang disimpan di
+> **GitHub Secret** (terpisah dari kunci utama). Lihat ide no. 30 di repo utama
+> (portal & distribusi otomatis). Jangan lupa: selama catatan ini ada, prosesnya
+> masih manual.
+
 ## Kunci yang dipakai
 
 | Keperluan | Ranah tanda tangan | Kunci umum (Ed25519, 64 heksa) |
