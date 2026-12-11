@@ -13,7 +13,7 @@ dalamnya. Panduan lengkap ada di kit (`PANDUAN_KREATOR.md`). Pastikan gamemu:
 - Punya `main.lua` dan `info.lua` (isi `info.lua`: `nama`, `deskripsi`,
   `jenjang`, `topik`, `versi`, `api`, dll.).
 - Memakai `api = 7` atau lebih (Edisi Stabil).
-- Lolos pemeriksa kit: `sanagi-simulator --periksa folder_gamemu` =
+- Lolos pemeriksa kit: `sanagi cek folder_gamemu` =
   **0 masalah, 0 peringatan**.
 - Layak untuk anak 3–15 tahun (lihat `EULA.txt` di kit).
 
