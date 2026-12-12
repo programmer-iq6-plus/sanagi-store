@@ -21,8 +21,9 @@ Kalau ada buku yang ternyata bermasalah, namanya dimasukkan ke **daftar tarik**
    `kiriman/<nama_game>/` (berisi `main.lua`, `info.lua`, dan aset).
 2. **CI memeriksa dasar** (lihat [`.github/workflows/periksa.yml`](.github/workflows/periksa.yml)):
    nama folder, ada `main.lua`/`info.lua`, versi API, ukuran, jenis file.
-3. **Pengurus toko memeriksa penuh** dengan menjalankan simulator kit SanagiOS
-   (`sanagi-simulator --periksa <folder>`) lalu meninjau isinya.
+3. **Pengurus toko memeriksa penuh** dengan menjalankan game di simulator kit
+   SanagiOS (`sanagi jalan <folder>`) + pemeriksa (`sanagi cek <folder>`),
+   lalu meninjau isinya.
 4. **Jika lolos**, pengurus toko: membungkus game jadi paket `.sanagi`,
    **menyegelnya** dengan kunci penerbit, menaruhnya di `paket/`, lalu
    **membangun ulang katalog dan menandatanganinya**.
